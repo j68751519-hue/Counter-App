@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        .container{
+            width: 400px;
+            height: 400px;
+            border: 2px solid palevioletred;
+            text-align: center;
+            align-content: center;
+            justify-content: center;
+        }
+
+        #increase{
+            padding: 10px 20px;
+            border: none;
+            background-color: greenyellow;
+            border-radius: 15px;
+            margin: 10px;
+        }
+
+        #decrease{
+            padding: 10px 20px;
+            border: none;
+            background-color: orangered;
+            border-radius: 15px;
+            margin: 10px;
+        }
+
+        #reset{
+            padding: 10px 20px;
+            border: none;
+            background-color: beige;
+            border-radius: 15px;
+            margin: 10px;
+        }
+
+        #count{
+            font-size: 24px;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Counter App </h1>
+        <p id="count">0</p>
+
+        <button id="increase">Increase</button>
+        <button id="decrease">Decrease</button>
+        <button id="reset">Reset</button>
+    </div>
+
+
+    <script>
+        let countDsiplay = document.getElementById("count");
+        let count= 0;
+
+        document.getElementById("increase").addEventListener("click", function(){
+            count++;
+            countDsiplay.innerText = count;
+            updateColor();
+        })
+
+        document.getElementById("decrease").addEventListener("click", function(){
+            count--;
+            countDsiplay.innerText = count;
+            updateColor();
+        })
+
+        document.getElementById("reset").addEventListener("click", function(){
+            count = 0;
+            countDsiplay.innerText = count;
+            updateColor();
+        })
+
+
+        function updateColor(){
+            if(count < 0) countDsiplay.style.color = "orangered";
+            if(count > 0) countDsiplay.style.color = "greenyellow";
+            if(count == 0) countDsiplay.style.color = "grey";
+        }
+    </script>
+</body>
+</html>
